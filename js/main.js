@@ -642,51 +642,15 @@ function setElementHref(id, url) {
 }
 
 /* ==========================================================================
-   THEME TOGGLE (DARK / LIGHT MODE)
+   CỐ ĐỊNH GIAO DIỆN TỐI (DARK MODE PERMANENT)
    ========================================================================== */
 function initThemeToggle() {
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const themeIconDark = document.getElementById('theme-icon-dark');
-  const themeIconLight = document.getElementById('theme-icon-light');
-
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
-    document.documentElement.classList.remove('dark');
-    document.body.classList.remove('bg-mesh-dark', 'text-slate-100');
-    document.body.classList.add('bg-mesh-light', 'text-slate-800');
-    if (themeIconDark) themeIconDark.classList.add('hidden');
-    if (themeIconLight) themeIconLight.classList.remove('hidden');
-  } else {
-    document.documentElement.classList.add('dark');
-    document.body.classList.add('bg-mesh-dark', 'text-slate-100');
-    document.body.classList.remove('bg-mesh-light', 'text-slate-800');
-    if (themeIconDark) themeIconDark.classList.remove('hidden');
-    if (themeIconLight) themeIconLight.classList.add('hidden');
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      
-      if (isDark) {
-        localStorage.setItem('theme', 'dark');
-        document.body.classList.add('bg-mesh-dark', 'text-slate-100');
-        document.body.classList.remove('bg-mesh-light', 'text-slate-800');
-        if (themeIconDark) themeIconDark.classList.remove('hidden');
-        if (themeIconLight) themeIconLight.classList.add('hidden');
-      } else {
-        localStorage.setItem('theme', 'light');
-        document.body.classList.remove('bg-mesh-dark', 'text-slate-100');
-        document.body.classList.add('bg-mesh-light', 'text-slate-800');
-        if (themeIconDark) themeIconDark.classList.add('hidden');
-        if (themeIconLight) themeIconLight.classList.remove('hidden');
-      }
-      
-      if (window.lucide) lucide.createIcons();
-    });
-  }
+  try {
+    localStorage.removeItem('theme');
+  } catch (e) {}
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('bg-mesh-dark', 'text-slate-100');
+  document.body.classList.remove('bg-mesh-light', 'text-slate-800');
 }
 
 /* ==========================================================================
