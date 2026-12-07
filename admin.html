@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Quản Trị | Digital Marketing Portfolio CMS</title>
+  
+  <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN (v3.4) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          letterSpacing: {
+            tight: '-0.005em',
+            tighter: '-0.01em',
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20">
+        <i data-lucide="sliders" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-white flex items-center space-x-2">
+          <span>Trang Quản Trị Portfolio</span>
+          <span class="px-2 py-0.5 rounded-md text-[10px] bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 font-semibold">CMS v1.0</span>
+        </h1>
+        <p class="text-xs text-slate-400">Tùy biến mọi nội dung, hình ảnh, case studies và số liệu của bạn</p>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex items-center space-x-2 sm:space-x-3">
+      <!-- Xem trang web -->
+      <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs sm:text-sm font-semibold border border-white/10 flex items-center space-x-1.5 transition-all">
+        <i data-lucide="external-link" class="w-4 h-4 text-indigo-400"></i>
+        <span class="hidden sm:inline">Xem Portfolio</span>
+      </a>
+
+      <!-- Xuất JSON -->
+      <button id="btn-export-json" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs sm:text-sm font-medium border border-white/10 flex items-center space-x-1 transition-all" title="Sao lưu dữ liệu về máy">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span class="hidden md:inline">Sao lưu (JSON)</span>
+      </button>
+
+      <!-- Nhập JSON -->
+      <label class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs sm:text-sm font-medium border border-white/10 flex items-center space-x-1 cursor-pointer transition-all" title="Khôi phục từ file JSON">
+        <i data-lucide="upload" class="w-4 h-4"></i>
+        <span class="hidden md:inline">Khôi phục</span>
+        <input type="file" id="input-import-json" accept=".json" class="hidden">
+      </label>
+
+      <!-- Lưu tất cả -->
+      <button id="btn-save-all" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all hover:scale-105">
+        <i data-lucide="save" class="w-4 h-4"></i>
+        <span>Lưu Thay Đổi</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- SIDEBAR TABS -->
+      <aside class="lg:col-span-3 space-y-1">
+        <div class="p-3 rounded-2xl bg-slate-900 border border-white/10 space-y-1 sticky top-24">
+          <div class="px-3 py-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Danh mục chỉnh sửa</div>
+          
+          <button type="button" class="admin-tab-btn active w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors" data-tab="tab-profile">
+            <i data-lucide="user" class="w-4 h-4 text-indigo-400"></i>
+            <span>Thông tin cá nhân & Hero</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-partners">
+            <i data-lucide="handshake" class="w-4 h-4 text-amber-400"></i>
+            <span>Logo Đối tác & Thương hiệu</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-about">
+            <i data-lucide="file-text" class="w-4 h-4 text-pink-400"></i>
+            <span>Giới thiệu & Triết lý</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-skills">
+            <i data-lucide="code" class="w-4 h-4 text-blue-400"></i>
+            <span>Kỹ năng & Công cụ</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-cases">
+            <i data-lucide="briefcase" class="w-4 h-4 text-emerald-400"></i>
+            <span>Quản lý Case Studies</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-services">
+            <i data-lucide="layers" class="w-4 h-4 text-amber-400"></i>
+            <span>Dịch vụ cung cấp</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-testimonials">
+            <i data-lucide="message-square" class="w-4 h-4 text-rose-400"></i>
+            <span>Đánh giá & Chứng chỉ</span>
+          </button>
+
+          <button type="button" class="admin-tab-btn w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center space-x-2.5 transition-colors text-slate-400 hover:text-white hover:bg-white/5" data-tab="tab-contact">
+            <i data-lucide="phone" class="w-4 h-4 text-teal-400"></i>
+            <span>Liên hệ & Mạng xã hội</span>
+          </button>
+
+          <div class="pt-3 border-t border-white/5">
+            <button id="btn-reset-default" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs text-red-400 hover:text-white hover:bg-red-500/20 font-semibold flex items-center space-x-2 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Khôi phục mẫu gốc</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENT PANELS -->
+      <main class="lg:col-span-9 space-y-6">
+        
+        <!-- ==========================================
+             TAB 1: THÔNG TIN CÁ NHÂN & HERO
+             ========================================== -->
+        <section id="tab-profile" class="admin-tab-panel space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="border-b border-white/5 pb-4">
+              <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                <i data-lucide="user" class="w-5 h-5 text-indigo-400"></i>
+                <span>Thông Tin Cá Nhân & Hero Banner</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Chỉnh sửa họ tên, chức danh, câu slogan và ảnh chân dung đại diện</p>
+            </div>
+
+            <!-- Form fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Họ và tên đầy đủ</label>
+                <input type="text" id="prof-fullName" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tên hiển thị ngắn (trên Logo)</label>
+                <input type="text" id="prof-shortName" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Chữ cái đầu Logo (Icon biểu trưng)</label>
+                <input type="text" maxlength="2" id="prof-logoLetter" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Chức danh / Vị trí chuyên môn</label>
+                <input type="text" id="prof-jobTitle" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Dòng chữ Trạng thái (Badge)</label>
+                <input type="text" id="prof-badgeText" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Địa điểm làm việc</label>
+                <input type="text" id="prof-location" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+            </div>
+
+            <!-- Avatar Image Upload / Link -->
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+              <label class="block text-xs font-semibold text-slate-300">Ảnh chân dung đại diện (Avatar)</label>
+              
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <img id="avatar-preview" src="" alt="Avatar Preview" class="w-20 h-20 rounded-2xl object-cover ring-2 ring-indigo-500/50 shadow-md">
+                
+                <div class="flex-1 w-full space-y-2">
+                  <input type="text" id="prof-avatarUrl" placeholder="Dán link ảnh online (Unsplash, Cloudinary...)" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-indigo-500">
+                  
+                  <div class="flex items-center space-x-2">
+                    <label class="px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-400 hover:bg-indigo-600 hover:text-white text-xs font-semibold border border-indigo-500/30 cursor-pointer transition-colors">
+                      <i data-lucide="upload" class="w-3.5 h-3.5 inline mr-1"></i> Tải ảnh từ máy tính
+                      <input type="file" id="input-avatar-file" accept="image/*" class="hidden">
+                    </label>
+                    <span class="text-[11px] text-slate-500">Hỗ trợ JPG, PNG, WebP (Tự lưu vào bộ nhớ)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CV PDF Upload / Link (Kết nối tới nút Tải CV ở Hero) -->
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="block text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                  <i data-lucide="file-text" class="w-4 h-4 text-rose-400"></i>
+                  <span>Hồ Sơ CV Ứng Tuyển (Bản PDF)</span>
+                </label>
+                <span id="cv-status-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/5">
+                  Chưa có file CV
+                </span>
+              </div>
+              
+              <div class="space-y-2">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="prof-cvUrl" placeholder="Dán link online (Google Drive, Dropbox, Canva...) hoặc tải file PDF từ máy" class="flex-1 px-4 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-indigo-500">
+                  <input type="hidden" id="prof-cvFileName" value="">
+                  
+                  <div class="flex items-center gap-2">
+                    <label class="px-3 py-2 rounded-xl bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white text-xs font-semibold border border-rose-500/30 cursor-pointer transition-colors flex items-center whitespace-nowrap">
+                      <i data-lucide="upload" class="w-3.5 h-3.5 mr-1.5"></i> Tải file PDF từ máy
+                      <input type="file" id="input-cv-file" accept="application/pdf,.pdf" class="hidden">
+                    </label>
+
+                    <button type="button" id="btn-preview-cv" class="px-3 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white text-xs font-semibold border border-white/10 transition-colors flex items-center whitespace-nowrap opacity-50 pointer-events-none" title="Xem thử file PDF trong tab mới">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 mr-1"></i> Xem thử
+                    </button>
+
+                    <button type="button" id="btn-remove-cv" class="p-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 text-xs border border-rose-500/20 transition-colors opacity-50 pointer-events-none" title="Gỡ file PDF hiện tại">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500">
+                  <span id="cv-filename-display">Hỗ trợ định dạng .PDF (Tự động lưu an toàn vào bộ nhớ trình duyệt).</span>
+                  <span class="text-indigo-400/80">Nút "Tải CV (PDF)" tại Hero trang chủ sẽ tự tải file này khi khách bấm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Headline & Bio -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tiêu đề lớn (Headline trang chủ)</label>
+                <input type="text" id="prof-heroHeadline" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Đoạn giới thiệu ngắn Hero (Bio)</label>
+                <textarea id="prof-heroBio" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Triết lý làm việc (Mục tiêu cốt lõi hiển thị trên Card)</label>
+                <textarea id="prof-philosophy" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB: ĐỐI TÁC & THƯƠNG HIỆU (PARTNERS)
+             ========================================== -->
+        <section id="tab-partners" class="admin-tab-panel hidden space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">
+              <div>
+                <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                  <i data-lucide="handshake" class="w-5 h-5 text-amber-400"></i>
+                  <span>Logo Đối Tác & Thương Hiệu Đã Hợp Tác</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Quản lý các thương hiệu xuất hiện trên dải chạy logo vô tận ở trang chủ</p>
+              </div>
+
+              <button id="btn-add-partner" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-md shadow-amber-600/30 transition-all self-start sm:self-auto">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Thêm Đối Tác Mới</span>
+              </button>
+            </div>
+
+            <div id="partners-editor-list" class="space-y-4">
+              <!-- Dynamic partners editor -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 3: GIỚI THIỆU & TRIẾT LÝ
+             ========================================== -->
+        <section id="tab-about" class="admin-tab-panel hidden space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="border-b border-white/5 pb-4">
+              <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                <i data-lucide="file-text" class="w-5 h-5 text-pink-400"></i>
+                <span>Mục Giới Thiệu (About Me)</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Câu chuyện sự nghiệp và phương pháp tiếp thị của bạn</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tiêu đề phần Giới thiệu</label>
+                <input type="text" id="about-heading-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nội dung đoạn 1 (Hành trình sự nghiệp)</label>
+                <textarea id="about-story1-input" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm resize-none"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nội dung đoạn 2 (Phương pháp kết hợp Insight & Số liệu)</label>
+                <textarea id="about-story2-input" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm resize-none"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tiêu đề huy hiệu nổi (Badge Title)</label>
+                  <input type="text" id="about-badge-title-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nội dung huy hiệu nổi (Badge Value)</label>
+                  <input type="text" id="about-badge-value-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm">
+                </div>
+              </div>
+
+              <!-- Ảnh minh họa mục Giới thiệu (Upload & Link) -->
+              <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+                <label class="block text-xs font-semibold text-slate-300">Ảnh chân dung / minh họa mục Giới thiệu</label>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                  <img id="about-image-preview" src="" alt="About Preview" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-2 ring-pink-500/50 shadow-md">
+                  
+                  <div class="flex-1 w-full space-y-2">
+                    <input type="text" id="about-image-input" placeholder="assets/images/about-me.jpg hoặc dán link online..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-pink-500">
+                    
+                    <div class="flex items-center space-x-2">
+                      <label class="px-3 py-1.5 rounded-lg bg-pink-600/20 text-pink-400 hover:bg-pink-600 hover:text-white text-xs font-semibold border border-pink-500/30 cursor-pointer transition-colors">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 inline mr-1"></i> Tải ảnh từ máy tính
+                        <input type="file" id="input-about-file" accept="image/*" class="hidden">
+                      </label>
+                      <span class="text-[11px] text-slate-500">Hỗ trợ JPG, PNG, WebP (Tự lưu & hiển thị ngay)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 4: KỸ NĂNG & CÔNG CỤ
+             ========================================== -->
+        <section id="tab-skills" class="admin-tab-panel hidden space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="flex items-center justify-between border-b border-white/5 pb-4">
+              <div>
+                <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                  <i data-lucide="code" class="w-5 h-5 text-blue-400"></i>
+                  <span>Kỹ Năng & Hệ Sinh Thái Công Cụ</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Quản lý 4 nhóm kỹ năng trọng tâm của bạn</p>
+              </div>
+            </div>
+
+            <div id="skills-editor-list" class="space-y-6">
+              <!-- Render dynamic form for skills -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 5: QUẢN LÝ CASE STUDIES
+             ========================================== -->
+        <section id="tab-cases" class="admin-tab-panel hidden space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="flex items-center justify-between border-b border-white/5 pb-4">
+              <div>
+                <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                  <i data-lucide="briefcase" class="w-5 h-5 text-emerald-400"></i>
+                  <span>Dự Án & Case Studies Thực Chiến</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Thêm mới, sửa đổi hoặc xóa các chiến dịch nổi bật của bạn</p>
+              </div>
+
+              <button id="btn-add-casestudy" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-md shadow-emerald-600/30 transition-all">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Thêm Case Study Mới</span>
+              </button>
+            </div>
+
+            <!-- Hướng dẫn điều chỉnh Case Study Nổi Bật & Thứ tự hiển thị -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-purple-500/10 border border-amber-500/20 flex items-start space-x-3">
+              <div class="p-2 rounded-xl bg-amber-500/20 text-amber-400 shrink-0">
+                <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+              </div>
+              <div class="text-xs text-slate-300 space-y-1">
+                <div class="font-bold text-white text-sm flex items-center space-x-2">
+                  <span>Điều chỉnh Case Study Nổi Bật (Spotlight) & Thứ tự:</span>
+                </div>
+                <p>• <strong>Chọn Case Study Nổi Bật:</strong> Bấm nút <strong>"★ Đặt làm Nổi Bật"</strong> ở từng dự án bên dưới. Những dự án được đánh dấu sẽ hiển thị dạng thẻ lớn nổi bật trên trang chủ (Khuyên dùng chọn <strong>2 dự án</strong> để cân đối bố cục đẹp nhất).</p>
+                <p>• <strong>Thanh Xoay Vòng Ngang:</strong> Các dự án còn lại sẽ tự động chuyển vào thanh trượt ngang có nút &lt; &gt;, giúp trang Portfolio luôn gọn gàng và khách hàng vẫn bấm xem chi tiết đầy đủ.</p>
+                <p>• <strong>Sắp xếp thứ tự:</strong> Dùng nút mũi tên <strong>↑ Lên / ↓ Xuống</strong> ở từng dự án để thay đổi thứ tự hiển thị ưu tiên.</p>
+              </div>
+            </div>
+
+            <!-- Danh sách Case Studies -->
+            <div id="casestudies-editor-list" class="space-y-6">
+              <!-- Render dynamic case study editors -->
+            </div>
+
+            <!-- Thanh nút bấm lưu trực tiếp cho Case Studies -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-indigo-500/30 flex items-center justify-between flex-wrap gap-3 sticky bottom-4 z-30 shadow-2xl backdrop-blur-xl">
+              <div class="text-xs text-slate-300 flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                <span><strong>Tự động nén ảnh:</strong> Hệ thống tự động tối ưu ảnh chụp màn hình dung lượng lớn để lưu trữ an toàn & tải siêu tốc.</span>
+              </div>
+              <div class="flex items-center space-x-2.5">
+                <a href="index.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-semibold border border-white/10 flex items-center space-x-1.5 transition-all">
+                  <i data-lucide="external-link" class="w-4 h-4 text-indigo-400"></i>
+                  <span>Xem Portfolio</span>
+                </a>
+                <button type="button" class="btn-save-case-tab px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all hover:scale-105 cursor-pointer">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Lưu Thay Đổi Case Studies</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 6: DỊCH VỤ CUNG CẤP
+             ========================================== -->
+        <section id="tab-services" class="admin-tab-panel hidden space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="border-b border-white/5 pb-4">
+              <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                <i data-lucide="layers" class="w-5 h-5 text-amber-400"></i>
+                <span>Dịch Vụ & Giải Pháp Tiếp Thị</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Chỉnh sửa 3 gói dịch vụ chính được cung cấp</p>
+            </div>
+
+            <div id="services-editor-list" class="space-y-6">
+              <!-- Dynamic services editor -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 7: ĐÁNH GIÁ & CHỨNG CHỈ
+             ========================================== -->
+        <section id="tab-testimonials" class="admin-tab-panel hidden space-y-8">
+          <!-- PHẦN 1: ĐÁNH GIÁ KHÁCH HÀNG & ẢNH CHỤP TIN NHẮN FEEDBACK -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">
+              <div>
+                <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                  <i data-lucide="message-square" class="w-5 h-5 text-rose-400"></i>
+                  <span>Đánh Giá Khách Hàng & Ảnh Chụp Tin Nhắn Feedback</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Quản lý nhận xét và ảnh chụp màn hình cuộc hội thoại/feedback của khách hàng</p>
+              </div>
+
+              <button id="btn-add-testimonial" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-md shadow-rose-600/30 transition-all self-start sm:self-auto">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Thêm Đánh Giá Mới</span>
+              </button>
+            </div>
+
+            <div id="testimonials-editor-list" class="space-y-6">
+              <!-- Dynamic testimonials editor -->
+            </div>
+          </div>
+
+          <!-- PHẦN 2: BẰNG KHEN & CHỨNG CHỈ NĂNG LỰC -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">
+              <div>
+                <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                  <i data-lucide="award" class="w-5 h-5 text-indigo-400"></i>
+                  <span>Bằng Khen, Bằng Cấp & Chứng Chỉ Chuyên Môn</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Đăng ảnh bằng khen, giải thưởng hoặc chứng nhận Google / Meta để nâng cao uy tín</p>
+              </div>
+
+              <button id="btn-add-certification" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-md shadow-indigo-600/30 transition-all self-start sm:self-auto">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Thêm Bằng Khen / Chứng Chỉ</span>
+              </button>
+            </div>
+
+            <div id="certifications-editor-list" class="space-y-6">
+              <!-- Dynamic certifications editor -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 8: LIÊN HỆ & MẠNG XÃ HỘI
+             ========================================== -->
+        <section id="tab-contact" class="admin-tab-panel hidden space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/10 space-y-6">
+            <div class="border-b border-white/5 pb-4">
+              <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                <i data-lucide="phone" class="w-5 h-5 text-teal-400"></i>
+                <span>Thông Tin Liên Hệ & Kênh Kết Nối</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Để khách hàng và đối tác liên lạc với bạn dễ dàng nhất</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email làm việc</label>
+                <input type="email" id="contact-email" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Số điện thoại / Hotline</label>
+                <input type="text" id="contact-phone" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Link Zalo (https://zalo.me/...)</label>
+                <input type="text" id="contact-zalo" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Link LinkedIn</label>
+                <input type="text" id="contact-linkedin" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Link Facebook Cá nhân / Fanpage</label>
+                <input type="text" id="contact-facebook" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Địa chỉ văn phòng / Tỉnh thành</label>
+                <input type="text" id="contact-location" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="admin-toast" class="fixed bottom-6 right-6 z-50 max-w-sm p-4 rounded-2xl bg-slate-900 border border-emerald-500/40 text-white shadow-2xl flex items-center space-x-3 transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+    <div class="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+      <i data-lucide="check" class="w-5 h-5"></i>
+    </div>
+    <div>
+      <div id="admin-toast-title" class="text-sm font-bold text-emerald-400">Thành công!</div>
+      <div id="admin-toast-desc" class="text-xs text-slate-300">Dữ liệu đã được lưu thành công.</div>
+    </div>
+  </div>
+
+  <!-- Central Data Store -->
+  <script src="js/data.js"></script>
+  <!-- Admin Controller -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
