@@ -15,7 +15,7 @@ const DEFAULT_PORTFOLIO_DATA = {
                     "subTitle":  "Growth \u0026 Performance",
                     "logoLetter":  "W",
                     "badgeText":  "SẴN SÀNG HỢP TÁC \u0026 NHẬN DỰ ÁN MỚI",
-                    "heroHeadline":  "Performance Marketing Specialist — Tối Ưu Doanh Thu \u0026 Tăng Trưởng Bền Vững",
+                    "heroHeadline":  "Portfolio — Full-Stack Digital & Performance Marketing",
                     "heroBio":  "Hơn 5 năm thực chiến quản lý ngân sách quảng cáo đa kênh (Meta, Google, TikTok) cho hơn 60 thương hiệu. Tập trung vào dữ liệu thực (GA4, CAPI), tối ưu tỷ lệ chuyển đổi (CRO) và lợi nhuận ròng thay vì các chỉ số ảo.",
                     "avatarUrl":  "assets/uploads/profile-avatar.jpg",
                     "location":  "TP. Hồ Chí Minh",

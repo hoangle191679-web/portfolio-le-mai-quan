@@ -113,7 +113,7 @@ function renderPortfolioFromStore(customData) {
     setElementText('header-subtitle', profile.subTitle || 'Growth & Performance');
 
     setElementText('hero-badge-text', profile.badgeText || 'SẴN SÀNG HỢP TÁC & NHẬN DỰ ÁN MỚI');
-    setElementHTML('hero-headline', profile.heroHeadline || 'Performance Marketing Specialist — Tối Ưu Doanh Thu & Tăng Trưởng Bền Vững');
+    setElementHTML('hero-headline', profile.heroHeadline || 'Portfolio — Full-Stack Digital & Performance Marketing');
     setElementHTML('hero-bio', profile.heroBio || 'Hơn 5 năm thực chiến quản lý ngân sách quảng cáo đa kênh (Meta, Google, TikTok) cho hơn 60 thương hiệu. Tập trung vào dữ liệu thực (GA4, CAPI), tối ưu tỷ lệ chuyển đổi (CRO) và lợi nhuận ròng thay vì các chỉ số ảo.');
     
     setElementText('hero-card-fullname', authorName);
