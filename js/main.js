@@ -101,24 +101,24 @@ function renderPortfolioFromStore(customData) {
 
   // 1. Profile & Header & Hero
   if (profile) {
-    const pageTitleText = 'Lê Mai Quân | Performance & Growth Marketing';
+    const authorName = profile.fullName || 'Lê Mai Quân';
+    const pageTitleText = `${authorName} | Performance & Growth Marketing`;
     document.title = pageTitleText;
     const pageTitleEl = document.getElementById('page-title');
     if (pageTitleEl) pageTitleEl.textContent = pageTitleText;
 
-    setElementText('header-logo-letter', profile.logoLetter || 'Q');
-    setElementText('header-short-name', profile.shortName || 'Mai Quân');
+    setElementText('header-logo-letter', profile.logoLetter || 'W');
+    setElementText('header-short-name', profile.shortName || 'Quân');
     setElementText('header-brand-suffix', profile.brandSuffix || '.Marketing');
     setElementText('header-subtitle', profile.subTitle || 'Growth & Performance');
 
     setElementText('hero-badge-text', profile.badgeText || 'SẴN SÀNG HỢP TÁC & NHẬN DỰ ÁN MỚI');
-    setElementHTML('hero-headline', 'Performance Marketing Specialist — Tối Ưu Doanh Thu & Tăng Trưởng Bền Vững');
-    setElementHTML('hero-bio', 'Hơn 5 năm thực chiến quản lý ngân sách quảng cáo đa kênh (Meta, Google, TikTok) cho hơn 60 thương hiệu. Tập trung vào dữ liệu thực (GA4, CAPI), tối ưu tỷ lệ chuyển đổi (CRO) và lợi nhuận ròng thay vì các chỉ số ảo.');
+    setElementHTML('hero-headline', profile.heroHeadline || 'Performance Marketing Specialist — Tối Ưu Doanh Thu & Tăng Trưởng Bền Vững');
+    setElementHTML('hero-bio', profile.heroBio || 'Hơn 5 năm thực chiến quản lý ngân sách quảng cáo đa kênh (Meta, Google, TikTok) cho hơn 60 thương hiệu. Tập trung vào dữ liệu thực (GA4, CAPI), tối ưu tỷ lệ chuyển đổi (CRO) và lợi nhuận ròng thay vì các chỉ số ảo.');
     
-    const authorName = 'Lê Mai Quân';
     setElementText('hero-card-fullname', authorName);
-    setElementText('hero-card-role', profile.jobTitle || 'Senior Performance Marketer');
-    setElementText('hero-card-location', 'TP. Hồ Chí Minh');
+    setElementText('hero-card-role', profile.jobTitle || 'Digital marketing full stack');
+    setElementText('hero-card-location', profile.location || 'TP. Hồ Chí Minh');
     setElementText('hero-card-philosophy', profile.philosophy || '');
     setElementText('hero-card-philosophy-title', profile.philosophyTitle || 'Mục tiêu cốt lõi');
     
@@ -128,14 +128,10 @@ function renderPortfolioFromStore(customData) {
       avatarEl.alt = authorName;
     }
 
-    setElementHTML('about-heading', 'Lấy chữ Tâm làm gốc rễ - Lấy chữ Tầm làm thước đo hiệu quả.');
-    setElementHTML('about-story-1', 'Mình bắt đầu hành trình Digital Marketing từ năm 2020 qua những dự án thực tế ngay từ năm hai đại học, trước khi tốt nghiệp loại Xuất sắc tại Học viện VTC Academy.');
+    setElementHTML('about-heading', profile.aboutHeading || 'Lấy chữ Tâm làm gốc rễ - Lấy chữ Tầm làm thước đo hiệu quả.');
+    setElementHTML('about-story-1', profile.aboutStory1 || 'Mình bắt đầu hành trình Digital Marketing từ năm 2020 qua những dự án thực tế ngay từ năm hai đại học, trước khi tốt nghiệp loại Xuất sắc tại Học viện VTC Academy.');
     
-    let story2 = profile.aboutStory2 || '';
-    story2 = story2.replace(/Tôi kết hợp/g, 'Mình kết hợp').replace(/tôi kết hợp/g, 'mình kết hợp');
-    if (!story2 || story2.includes('Sự nhạy bén với Insight') || story2.includes('Tôi kết hợp')) {
-      story2 = 'Sau nhiều năm trực tiếp vận hành hàng tỷ đồng ngân sách, mình nhận ra một chiến dịch thành công không nằm ở lượt thích (Likes) hay CTR cao, mà phải chuyển hóa thành đơn hàng thực và doanh thu ròng. Mình kết hợp sự nhạy bén về Insight khách hàng với tư duy phân tích số liệu chuẩn xác (GA4, Meta CBO, Cohort Analysis) để tìm ra điểm nghẽn trong phễu bán hàng và tối ưu liên tục.';
-    }
+    let story2 = profile.aboutStory2 || 'Sau nhiều năm trực tiếp vận hành hàng tỷ đồng ngân sách, mình nhận ra một chiến dịch thành công không nằm ở lượt thích (Likes) hay CTR cao, mà phải chuyển hóa thành đơn hàng thực và doanh thu ròng. Mình kết hợp sự nhạy bén về Insight khách hàng với tư duy phân tích số liệu chuẩn xác (GA4, Meta CBO, Cohort Analysis) để tìm ra điểm nghẽn trong phễu bán hàng và tối ưu liên tục.';
     setElementHTML('about-story-2', story2);
 
     setElementText('about-badge-title', profile.aboutBadgeTitle || 'Phương châm làm việc');
